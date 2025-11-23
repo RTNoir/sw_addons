@@ -1,0 +1,33 @@
+SW Mini Console (стратагемы) – entity: sw_miniconsole
+Console commands:
+  sw_console_spawn        – заспавнить консоль по направлению взгляда администратора
+  sw_console_remove_all   – удалить все sw_miniconsole
+  sw_console_reset_all    – сбросить состояние всех sw_miniconsole (снять взлом и скрыть холограммы)
+
+SW Mini Console Timer – entity: sw_miniconsole_timer
+Console commands:
+  sw_console2_spawn       – заспавнить консоль таймера по направлению взгляда администратора
+  sw_console2_remove_all  – удалить все sw_miniconsole_timer
+  sw_console2_reset_all   – сбросить все sw_miniconsole_timer (остановить таймеры, снять взлом, скрыть холограммы и флаг завершения)
+
+SW Objective Console – entity: sw_objective_console
+Console commands:
+  sw_obj_console_spawn     – заспавнить квестовую консоль по направлению взгляда администратора
+  sw_obj_console_clear_all – удалить все цели и обнулить счётчики
+
+Глобальные команды работы с целями (без открытия консоли):
+  sw_obj_add_cmd <title> | <description> | <icon_material>
+      title         – заголовок цели (до 64 символов)
+      description   – описание (до 256 символов)
+      icon_material – путь к материалу иконки без 'materials/' и без .png
+                      (например: sw_objective_console/my_icon)
+
+  sw_obj_setstate <id> <state>
+      id     – числовой ID цели (виден в редакторе консоли)
+      state  – одно из:
+               active / 0         – сделать активной
+               done / complete /1 – пометить выполненной
+               fail / failed /2   – пометить проваленной
+               remove / delete /3 – удалить цель
+
+Все эти команды доступны только администраторам (ply:IsAdmin()).
